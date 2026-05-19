@@ -1,7 +1,7 @@
 # Deep_Learning_EuroSat
 
 **STEP 1 — Dataset Download**
-[Download dataset here](https://zenodo.org/records/7711810#.ZAm3k-zMKEA)
+- [Download dataset here](https://zenodo.org/records/7711810#.ZAm3k-zMKEA)
 - Organize images by class
 - Verify image integrity
 
