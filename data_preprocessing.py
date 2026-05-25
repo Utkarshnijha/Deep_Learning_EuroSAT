@@ -6,7 +6,6 @@ from sklearn.model_selection import train_test_split
 # -----------------------------
 # TRANSFORMS
 # -----------------------------
-
 MEAN = [0.3452, 0.3811, 0.4086]
 STD  = [0.1465, 0.1049, 0.0894]
 
@@ -27,7 +26,7 @@ val_test_transform = transforms.Compose([
 ])
 
 # -----------------------------
-# LOAD & SPLIT (top-level is fine — no side effects)
+# LOAD & SPLIT
 # -----------------------------
 full_dataset = datasets.ImageFolder(root='data/EuroSAT_RGB')
 
@@ -50,13 +49,14 @@ train_dataset.dataset.transform = train_transform
 val_dataset.dataset.transform   = val_test_transform
 test_dataset.dataset.transform  = val_test_transform
 
+# -----------------------------
+# DATALOADERS — outside if __name__ so they are available on import
+# -----------------------------
+train_loader = DataLoader(train_dataset, batch_size=32, shuffle=True,  num_workers=0, pin_memory=False)
+val_loader   = DataLoader(val_dataset,   batch_size=32, shuffle=False, num_workers=0, pin_memory=False)
+test_loader  = DataLoader(test_dataset,  batch_size=32, shuffle=False, num_workers=0, pin_memory=False)
 
 if __name__ == '__main__':
-
-    train_loader = DataLoader(train_dataset, batch_size=32, shuffle=True,  num_workers=2, pin_memory=False)
-    val_loader   = DataLoader(val_dataset,   batch_size=32, shuffle=False, num_workers=2, pin_memory=False)
-    test_loader  = DataLoader(test_dataset,  batch_size=32, shuffle=False, num_workers=2, pin_memory=False)
-
     print("=== Dataset Split (Stratified) ===")
     print("Train:", len(train_dataset))
     print("Val:  ", len(val_dataset))
