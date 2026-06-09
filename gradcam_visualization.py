@@ -122,11 +122,11 @@ def build_resnet18_multiclass(num_classes=10):
 
 def build_resnet18_binary(num_classes=2):
     """
-    ResNet18 with a two-layer FC head for binary classification.
+    ResNet18 with a two-layer fully connected head for binary classification.
     Matches resnet_binary_classifier.py build_resnet18_binary().
     """
     model = models.resnet18(weights=None)
-    in_features = model.fc.in_features             # 512
+    in_features = model.fc.in_features             
     model.fc = nn.Sequential(
         nn.Linear(in_features, 256),
         nn.ReLU(inplace=True),
